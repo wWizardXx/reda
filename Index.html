@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Presentación educativa sobre Recursos Educativos Digitales Abiertos (REDA), sus características, las cinco R, licencias y repositorios.">
+  <meta name="author" content="Autoría por completar">
+  <title>REDA | Recursos Educativos Digitales Abiertos</title>
+  <style>
+    :root{
+      --blue:#105c91; --navy:#17324d; --light:#e8f2f8; --pale:#f4f6f8;
+      --ink:#1d2b38; --muted:#607080; --line:#dce4ea; --white:#fff;
+      --shadow:0 12px 32px rgba(23,50,77,.08); --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:28px}
+    body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Roboto",Arial,sans-serif}
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+    a:hover{color:#073e65}
+    button{font:inherit}
+    .layout{min-height:100vh}
+    .sidebar{
+      position:fixed;inset:0 auto 0 0;width:276px;padding:26px 18px;
+      background:#fbfcfd;border-right:1px solid var(--line);z-index:10;
+      display:flex;flex-direction:column;gap:22px;overflow:auto
+    }
+    .brand{display:flex;align-items:center;gap:11px;padding:0 8px}
+    .brand-mark{width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+    .brand strong{display:block;color:var(--navy);font-size:15px;line-height:1.2}
+    .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;margin-top:4px}
+    .nav-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#81909d;padding:0 10px;font-weight:800}
+    nav{display:grid;gap:5px}
+    .nav-link{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;color:#415363;text-decoration:none;font-size:13px;font-weight:600;transition:.2s}
+    .nav-link span{font-size:11px;color:#8a9aa8;font-variant-numeric:tabular-nums}
+    .nav-link:hover,.nav-link.active{background:var(--light);color:var(--blue)}
+    .nav-link.active span{color:var(--blue)}
+    .sidebar-note{margin-top:auto;background:var(--pale);border-radius:13px;padding:14px;font-size:12px;color:var(--muted)}
+    .sidebar-note strong{display:block;color:var(--navy);margin-bottom:4px}
+    .main{margin-left:276px}
+    .topbar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,70px);border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);z-index:5}
+    .topbar-label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+    .topbar-actions{display:flex;gap:8px;align-items:center}
+    .topbar a,.topbar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-size:12px;color:var(--navy);text-decoration:none;cursor:pointer}
+    .menu-toggle{display:none}
+    main{max-width:1160px;margin:auto;padding:0 clamp(22px,5vw,70px) 70px}
+    main section{display:none;padding:42px 0 68px;border-bottom:1px solid var(--line);min-height:calc(100vh - 62px)}
+    main section.active-section{display:block}
+    main section:last-child{border:0}
+    .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:800;margin:0 0 13px}
+    h1,h2,h3{font-family:"Arial Narrow",Arial,sans-serif;color:var(--navy);line-height:1.12;margin:0 0 16px}
+    h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.045em;max-width:800px}
+    h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em}
+    h3{font-size:20px}
+    p{margin:0 0 14px}
+    .lead{font-size:clamp(17px,2vw,21px);line-height:1.55;color:#425568;max-width:760px}
+    .muted{color:var(--muted)}
+    .hero{
+      margin-top:36px;border-radius:26px;padding:clamp(28px,5vw,58px);
+      background:linear-gradient(125deg,#17324d 0%,#105c91 100%);color:#fff;position:relative;overflow:hidden;
+      min-height:390px;display:flex;align-items:center
+    }
+    .hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-60px;bottom:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+    .hero-content{position:relative;z-index:1;max-width:760px}
+    .hero h1,.hero h2{color:#fff}
+    .hero .eyebrow{color:#b8d9ef}
+    .hero p{color:#e6f1f8;max-width:660px;font-size:18px}
+    .hero-kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:7px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:25px;color:#e4f1f8}
+    .hero-meta{font-size:12px!important;letter-spacing:.1em;text-transform:uppercase;margin-top:28px}
+    .grid{display:grid;gap:16px}
+    .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{border:1px solid #dce7ee;border-radius:var(--radius);padding:21px;background:#fff;box-shadow:0 5px 18px rgba(23,50,77,.055)}
+    .grid > .card:nth-child(4n+1){background:#edf5fb;border-color:#d8e8f4}
+    .grid > .card:nth-child(4n+2){background:#eef6f1;border-color:#d9e9df}
+    .grid > .card:nth-child(4n+3){background:#fff5e9;border-color:#f2e2cc}
+    .grid > .card:nth-child(4n+4){background:#f3effa;border-color:#e3daf1}
+    .card.soft{background:#e8f2f8;border-color:#d8e8f4}
+    .card.dark{background:var(--navy);color:#fff;border:0}
+    .card.dark h3,.card.dark strong{color:#fff}
+    .card p:last-child{margin-bottom:0}
+    .icon{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.78);display:grid;place-items:center;color:var(--blue);font-size:20px;margin-bottom:14px;border:1px solid rgba(16,92,145,.09)}
+    .card h3{margin-bottom:8px}
+    .card p{font-size:14px;color:#536575}
+    .card.dark p{color:#dce9f1}
+    .quote{border-left:4px solid var(--blue);padding:17px 20px;background:#f7fafc;border-radius:0 14px 14px 0;margin:25px 0;color:var(--navy);font-weight:700}
+    .pill{display:inline-flex;align-items:center;border-radius:30px;padding:5px 10px;background:var(--light);color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.03em}
+    .pill.green{background:#e5f5ed;color:#176b43}
+    .pill.orange{background:#fff1df;color:#8a5310}
+    .section-head{max-width:760px;margin-bottom:30px}
+    .section-head p{color:var(--muted);font-size:17px}
+    .source-box{margin-top:30px;border-top:1px solid var(--line);padding-top:15px;display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted)}
+    .source-box strong{color:var(--navy);white-space:nowrap}
+    .source-box a{margin-right:10px}
+    .steps{counter-reset:step;display:grid;gap:12px}
+    .step{counter-increment:step;display:flex;gap:15px;align-items:flex-start;padding:15px 17px;border:1px solid var(--line);border-radius:14px}
+    .step:before{content:counter(step,decimal-leading-zero);font-weight:800;color:var(--blue);font-size:13px;letter-spacing:.05em}
+    .step strong{display:block;color:var(--navy)}
+    .step span{font-size:13px;color:var(--muted)}
+    .r-card{text-align:center;padding:18px 10px;background:#eaf3fa;border:1px solid #d6e6f2;border-radius:14px}
+    .r-card:nth-child(2){background:#edf6ef;border-color:#d8e9dc}
+    .r-card:nth-child(3){background:#fff4e7;border-color:#f1e0c8}
+    .r-card:nth-child(4){background:#f2eef9;border-color:#e2d9ef}
+    .r-card:nth-child(5){background:#fceef0;border-color:#f0d9de}
+    .r-card b{display:block;font-size:35px;line-height:1;color:var(--blue);margin-bottom:7px}
+    .r-card strong{display:block;font-size:13px;color:var(--navy)}
+    .r-card small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .person-card{display:grid;grid-template-columns:160px 1fr;gap:22px;align-items:center}
+    .portrait-placeholder{min-height:170px;border-radius:16px;background:linear-gradient(145deg,#d9e9f3,#eef4f7);display:grid;place-items:center;color:var(--blue);font-size:13px;text-align:center;padding:14px}
+    .wiley-photo{width:100%;height:170px;object-fit:cover;object-position:center 25%;border-radius:16px;display:block}
+    .cc-image{display:block;width:100%;max-width:750px;height:auto;margin:20px auto;border-radius:14px;box-shadow:0 5px 18px rgba(23,50,77,.12)}
+    .license-symbol{border:1px solid #d8e5ee;border-radius:13px;padding:14px;text-align:center;background:#edf5fb}
+    .license-symbol:nth-child(2){background:#eef6f1;border-color:#d9e9df}
+    .license-symbol:nth-child(3){background:#fff5e9;border-color:#f2e2cc}
+    .license-symbol:nth-child(4){background:#f3effa;border-color:#e3daf1}
+    .license-symbol b{font-size:23px;color:var(--blue);display:block}
+    .license-symbol span{font-size:11px;color:var(--muted)}
+    .license-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:15px}
+    .license-table th,.license-table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+    .license-table th{color:var(--navy);background:#f7fafc}
+    .example{background:linear-gradient(135deg,#f1f7fb,#fff);border:1px solid #d9e8f1;border-radius:20px;padding:24px}
+    .example-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .example h3{font-size:24px}
+    .example p{font-size:14px;color:#536575}
+    .example a{font-weight:700;font-size:13px}
+    .repo{display:flex;gap:14px;align-items:flex-start}
+    .repo-mark{width:44px;height:44px;border-radius:12px;background:#e6f1f8;display:grid;place-items:center;color:var(--blue);font-weight:900;flex:none}
+    .repo:nth-child(2) .repo-mark{background:#e9f4ec;color:#26704a}
+    .repo:nth-child(3) .repo-mark{background:#fff0df;color:#9a5a12}
+    .repo:nth-child(4) .repo-mark{background:#f0eafa;color:#67449a}
+    .repo:nth-child(5) .repo-mark{background:#fbecef;color:#a04458}
+    .repo p{font-size:13px;color:var(--muted);margin:3px 0 5px}
+    .repo a{font-size:12px;font-weight:700}
+    .repo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .reflection{padding:26px;border-radius:18px;background:var(--navy);color:#fff;margin-top:25px}
+    .reflection h3{color:#fff}
+    .reflection p{color:#e2edf4;margin:0;font-size:17px}
+    .footer{padding:24px 0;color:var(--muted);font-size:12px}
+    .mobile-overlay{display:none}
+    @media(max-width:980px){
+      .sidebar{width:245px}.main{margin-left:245px}
+      .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:760px){
+      .sidebar{transform:translateX(-100%);transition:transform .25s;width:285px;box-shadow:var(--shadow)}
+      .sidebar.open{transform:translateX(0)}
+      .main{margin-left:0}
+      .menu-toggle{display:inline-block}
+      .topbar{padding:0 18px}
+      main{padding:0 18px 45px}
+      main section{min-height:calc(100vh - 62px);padding:38px 0 48px}
+      .grid.two,.grid.three,.repo-grid{grid-template-columns:1fr}
+      .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .person-card{grid-template-columns:1fr}
+      .portrait-placeholder{min-height:110px}
+      .source-box{display:block}
+      .source-box strong{display:block;margin-bottom:6px}
+      .hero{min-height:430px;margin-top:20px}
+      .license-table{font-size:11px}
+      .license-table th,.license-table td{padding:8px}
+    }
+    @media print{
+      .sidebar,.topbar{display:none!important}.main{margin:0}
+      main{max-width:none;padding:0 18px}
+      main section{display:block!important;break-inside:avoid;min-height:0;padding:28px 0}
+      .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      a{color:inherit}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div><strong>REDA</strong><small>CONOCIMIENTO ABIERTO</small></div>
+    </div>
+    <div class="nav-label">Contenido</div>
+    <nav aria-label="Navegación principal">
+      <a class="nav-link active" href="#inicio"><span>01</span> El conocimiento abierto</a>
+      <a class="nav-link" href="#definicion"><span>02</span> ¿Qué es un REDA?</a>
+      <a class="nav-link" href="#diferencias"><span>03</span> No todo es REDA</a>
+      <a class="nav-link" href="#cinco-r"><span>04</span> Las 5R y las licencias</a>
+      <a class="nav-link" href="#repositorios"><span>05</span> Tipos y repositorios</a>
+      <a class="nav-link" href="#impacto"><span>06</span> Importancia y desafíos</a>
+      <a class="nav-link" href="#referencias"><span>07</span> Fuentes y referencias</a>
+    </nav>
+    <div class="sidebar-note">
+      <strong>Una idea para recordar</strong>
+      Los recursos abiertos permiten que el conocimiento se conserve, se adapte y circule.
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <span class="topbar-label">TECNOLOGÍA · EDUCACIÓN · CULTURA DIGITAL</span>
+      </div>
+      <div class="topbar-actions">
+        <button onclick="window.print()">Imprimir</button>
+        <a href="#referencias">Fuentes</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="inicio">
+        <div class="hero">
+          <div class="hero-content">
+            <div class="hero-kicker">✦ Aprender · Crear · Compartir</div>
+            <p class="eyebrow">Recursos Educativos Digitales Abiertos</p>
+            <h1>El conocimiento se comparte, se transforma y se construye.</h1>
+            <p>El conocimiento no debería limitarse a quien lo produce. Cuando los recursos educativos se comparten, se adaptan y se transforman, se multiplican las oportunidades de aprender.</p>
+            <p class="hero-meta">Una aproximación a los REDA, sus libertades, licencias y posibilidades en la educación.</p>
+          </div>
+        </div>
+        <div class="source-box"><strong>Fuentes consultadas</strong><span><a href="https://www.unesco.org/en/open-educational-resources" target="_blank" rel="noopener">UNESCO · Recursos Educativos Abiertos</a><a href="https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer" target="_blank" rel="noopener">Recomendación UNESCO (2019)</a></span></div>
+      </section>
+
+      <section id="definicion">
+        <div class="section-head">
+          <p class="eyebrow">02 · Concepto fundamental</p>
+          <h2>¿Qué es un REDA?</h2>
+          <p>Materiales de enseñanza, aprendizaje e investigación en cualquier formato que están en el dominio público o bajo una licencia abierta que permite acceder, reutilizar, adaptar y compartir.</p>
+        </div>
+        <div class="grid four">
+          <article class="card soft"><div class="icon">✦</div><h3>Educativos</h3><p>Tienen una intención pedagógica y favorecen el aprendizaje.</p></article>
+          <article class="card soft"><div class="icon">▣</div><h3>Digitales</h3><p>Se presentan en formatos y medios digitales.</p></article>
+          <article class="card soft"><div class="icon">◎</div><h3>Accesibles</h3><p>Se puede acceder a ellos sin costo.</p></article>
+          <article class="card soft"><div class="icon">↗</div><h3>Abiertos</h3><p>Ofrecen permisos legales para reutilizar, adaptar y redistribuir.</p></article>
+        </div>
+        <div class="quote">La apertura no depende de cuánto cuesta un recurso, sino de qué podemos hacer legalmente con él.</div>
+        <div class="source-box"><strong>Fuentes consultadas</strong><span><a href="https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer" target="_blank" rel="noopener">UNESCO (2019) · Recommendation on OER</a><a href="https://www.unesco.org/en/open-educational-resources" target="_blank" rel="noopener">UNESCO · Open Educational Resources</a></span></div>
+      </section>
+
+      <section id="diferencias">
+        <div class="section-head">
+          <p class="eyebrow">03 · Una distinción necesaria</p>
+          <h2>No todo recurso digital es un REDA</h2>
+          <p>Una herramienta permite crear; una plataforma permite distribuir; un recurso contiene material educativo. Para ser abierto necesita permisos adecuados.</p>
+        </div>
+        <div class="grid two">
+          <article class="card"><div class="icon">⌘</div><h3>Herramientas digitales</h3><p><strong>Canva · Tinkercad · Google Forms · MakeCode Arcade</strong></p><p>Sirven para diseñar, programar, modelar y producir contenidos.</p></article>
+          <article class="card"><div class="icon">⇧</div><h3>Plataformas</h3><p><strong>YouTube · Google Drive</strong></p><p>Permiten alojar, consultar y compartir materiales digitales.</p></article>
+          <article class="card"><div class="icon">▤</div><h3>Recursos educativos digitales</h3><p><strong>Guías · Videos · Tutoriales · Simulaciones</strong></p><p>Contienen explicaciones, actividades o experiencias para aprender.</p></article>
+          <article class="card soft"><div class="icon">◈</div><h3>REDA</h3><p>Recurso educativo con licencia abierta o en dominio público, que permite los usos y adaptaciones autorizados.</p></article>
+        </div>
+        <div class="example" style="margin-top:20px">
+          <div class="example-head"><h3>Un ejemplo cercano</h3><span class="pill">De recurso a REDA</span></div>
+          <div class="steps">
+            <div class="step"><div><strong>Crear</strong><span>Diseño una guía de programación con Canva.</span></div></div>
+            <div class="step"><div><strong>Publicar</strong><span>La comparto en formato PDF.</span></div></div>
+            <div class="step"><div><strong>Licenciar</strong><span>Le asigno una licencia abierta adecuada, por ejemplo CC BY.</span></div></div>
+            <div class="step"><div><strong>Compartir</strong><span>Otros docentes pueden reutilizarla y adaptarla respetando la licencia.</span></div></div>
+          </div>
+        </div>
+        <div class="quote">¿Un video educativo gratuito de YouTube es necesariamente un REDA? No: hay que revisar sus permisos de uso.</div>
+        <div class="source-box"><strong>Fuentes consultadas</strong><span><a href="https://www.unesco.org/en/open-educational-resources" target="_blank" rel="noopener">UNESCO · Definición de REA</a><a href="https://www.microsoft.com/es-es/makecode/about" target="_blank" rel="noopener">Microsoft MakeCode</a><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a><a href="https://www.tinkercad.com/" target="_blank" rel="noopener">Tinkercad</a></span></div>
+      </section>
+
+      <section id="cinco-r">
+        <div class="section-head">
+          <p class="eyebrow">04 · Libertades y permisos</p>
+          <h2>Las 5R y las licencias</h2>
+          <p>Las cinco R explican qué podemos hacer con un recurso abierto. Las licencias establecen las condiciones legales para hacerlo.</p>
+        </div>
+        <div class="person-card card" style="margin-bottom:20px">
+          <img class="wiley-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/David_Wiley.jpg/330px-David_Wiley.jpg" alt="Fotografía de David Wiley, investigador de educación abierta">
+          <div><span class="pill">David Wiley · 2014</span><h3 style="margin-top:12px">Las cinco libertades</h3><p>Wiley propuso las cinco R para describir las posibilidades de uso y transformación de los recursos educativos abiertos.</p></div>
+        </div>
+        <div class="grid five" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+          <div class="r-card"><b>R</b><strong>Retener</strong><small>Guardar</small></div>
+          <div class="r-card"><b>R</b><strong>Reutilizar</strong><small>Usar</small></div>
+          <div class="r-card"><b>R</b><strong>Revisar</strong><small>Adaptar</small></div>
+          <div class="r-card"><b>R</b><strong>Remezclar</strong><small>Combinar</small></div>
+          <div class="r-card"><b>R</b><strong>Redistribuir</strong><small>Compartir</small></div>
+        </div>
+
+        <h3 style="margin-top:34px">Creative Commons</h3>
+        <p class="muted">Cuatro condiciones que se combinan para establecer permisos de uso.</p>
+        <img class="cc-image" src="https://ubunlog.com/wp-content/uploads/2023/11/licencias-creative-commons-imagen-contenido-1-blog-ubunlog.jpg" alt="Infografía de las licencias Creative Commons y sus combinaciones">
+        <div class="grid four">
+          <div class="license-symbol"><b>BY</b><span>Atribución<br>Reconocer al autor</span></div>
+          <div class="license-symbol"><b>SA</b><span>Compartir igual<br>Mantener licencia</span></div>
+          <div class="license-symbol"><b>NC</b><span>No comercial<br>Sin fines comerciales</span></div>
+          <div class="license-symbol"><b>ND</b><span>Sin obras derivadas<br>No distribuir adaptaciones</span></div>
+        </div>
+        <h3 style="margin-top:30px">Seis licencias Creative Commons</h3>
+        <div style="overflow-x:auto">
+          <table class="license-table">
+            <thead><tr><th>Licencia</th><th>¿Qué permite?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CC BY</strong></td><td>Compartir y adaptar, incluso con fines comerciales, reconociendo la autoría.</td></tr>
+              <tr><td><strong>CC BY-SA</strong></td><td>Compartir y adaptar, manteniendo la misma licencia o una compatible.</td></tr>
+              <tr><td><strong>CC BY-NC</strong></td><td>Compartir y adaptar sin fines comerciales.</td></tr>
+              <tr><td><strong>CC BY-NC-SA</strong></td><td>Adaptar sin fines comerciales y compartir bajo la misma licencia.</td></tr>
+              <tr><td><strong>CC BY-ND</strong></td><td>Compartir la obra sin distribuir modificaciones.</td></tr>
+              <tr><td><strong>CC BY-NC-ND</strong></td><td>Compartir sin modificar y sin fines comerciales.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:12px;margin-top:10px">Las licencias con ND no permiten distribuir adaptaciones y, por tanto, no ofrecen todas las libertades de las 5R.</p>
+
+        <h3 style="margin-top:36px">Dos ejemplos reales de apertura</h3>
+        <div class="grid two">
+          <article class="example">
+            <div class="example-head"><h3>PhET</h3><span class="pill green">CC BY-NC 4.0*</span></div>
+            <p><strong>Simulaciones interactivas para ciencias y matemáticas.</strong></p>
+            <p>Las simulaciones HTML habituales se comparten bajo CC BY-NC 4.0: se pueden compartir y adaptar con atribución y para usos no comerciales.</p>
+            <a href="https://phet.colorado.edu/en/licensing" target="_blank" rel="noopener">Consultar licenciamiento oficial ↗</a>
+            <p class="muted" style="font-size:11px;margin-top:12px">*Verificar la licencia del material específico; PhET-iO y otros contenidos pueden tener condiciones distintas.</p>
+          </article>
+          <article class="example">
+            <div class="example-head"><h3>Microsoft MakeCode</h3><span class="pill">Código abierto</span></div>
+            <p><strong>Programación por bloques, JavaScript y simuladores.</strong></p>
+            <p>Una plataforma abierta para explorar, aprender y crear proyectos digitales.</p>
+            <a href="https://www.microsoft.com/es-es/makecode/about" target="_blank" rel="noopener">Conocer MakeCode ↗</a>
+            <p class="muted" style="font-size:11px;margin-top:12px">El carácter abierto de la plataforma no convierte automáticamente los proyectos creados en REDA.</p>
+          </article>
+        </div>
+        <div class="quote">Las 5R describen las libertades de uso y transformación; las licencias establecen las condiciones legales para ejercerlas.</div>
+        <div class="source-box"><strong>Fuentes consultadas</strong><span><a href="https://opencontent.org/blog/archives/3221" target="_blank" rel="noopener">David Wiley (2014)</a><a href="https://creativecommons.org/share-your-work/cclicenses/" target="_blank" rel="noopener">Creative Commons · Licencias</a><a href="https://creativecommons.org/cc-licenses/" target="_blank" rel="noopener">Condiciones CC</a><a href="https://phet.colorado.edu/en/licensing" target="_blank" rel="noopener">PhET · Licensing</a><a href="https://www.microsoft.com/es-es/makecode/about" target="_blank" rel="noopener">Microsoft MakeCode</a></span></div>
+      </section>
+
+      <section id="repositorios">
+        <div class="section-head">
+          <p class="eyebrow">05 · Explorar y producir</p>
+          <h2>Tipos, repositorios y creación de REDA</h2>
+          <p>Los recursos abiertos pueden adoptar distintos formatos. Lo que determina su apertura son los permisos de uso, no el formato.</p>
+        </div>
+        <div class="grid three">
+          <article class="card"><div class="icon">▤</div><h3>Libros y guías</h3><p>Manuales, documentos y libros digitales.</p></article>
+          <article class="card"><div class="icon">▶</div><h3>Videos y tutoriales</h3><p>Explicaciones y demostraciones.</p></article>
+          <article class="card"><div class="icon">◉</div><h3>Simulaciones</h3><p>Experimentación y laboratorios virtuales.</p></article>
+          <article class="card"><div class="icon">⌁</div><h3>Actividades</h3><p>Juegos, retos y objetos interactivos.</p></article>
+          <article class="card"><div class="icon">▧</div><h3>Cursos</h3><p>Módulos y secuencias de aprendizaje.</p></article>
+          <article class="card"><div class="icon">▦</div><h3>Recursos visuales</h3><p>Infografías, mapas y presentaciones.</p></article>
+        </div>
+        <h3 style="margin-top:36px">¿Dónde encontrar recursos?</h3>
+        <div class="repo-grid">
+          <div class="card repo"><div class="repo-mark">OER</div><div><h3>OER Commons</h3><p>Biblioteca de recursos educativos abiertos.</p><a href="https://www.oercommons.org/" target="_blank" rel="noopener">Explorar repositorio ↗</a></div></div>
+          <div class="card repo"><div class="repo-mark">MIT</div><div><h3>MIT OpenCourseWare</h3><p>Materiales de cursos universitarios.</p><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">Explorar repositorio ↗</a></div></div>
+          <div class="card repo"><div class="repo-mark">PhET</div><div><h3>PhET</h3><p>Simulaciones interactivas de ciencias y matemáticas.</p><a href="https://phet.colorado.edu/" target="_blank" rel="noopener">Explorar repositorio ↗</a></div></div>
+          <div class="card repo"><div class="repo-mark">CO</div><div><h3>Colombia Aprende</h3><p>Portal educativo del Ministerio de Educación Nacional.</p><a href="https://www.colombiaaprende.edu.co/" target="_blank" rel="noopener">Explorar portal ↗</a></div></div>
+        </div>
+        <p class="muted" style="font-size:12px;margin-top:12px">Importante: verifica la licencia de cada material. No todo el contenido de una plataforma o repositorio tiene necesariamente las mismas condiciones.</p>
+        <h3 style="margin-top:36px">Cinco pasos para crear un REDA</h3>
+        <div class="steps">
+          <div class="step"><div><strong>Identificar</strong><span>Una necesidad educativa.</span></div></div>
+          <div class="step"><div><strong>Diseñar</strong><span>Contenidos, actividades y estrategias.</span></div></div>
+          <div class="step"><div><strong>Producir</strong><span>El material con herramientas digitales.</span></div></div>
+          <div class="step"><div><strong>Licenciar</strong><span>Seleccionar permisos de uso y adaptación.</span></div></div>
+          <div class="step"><div><strong>Publicar</strong><span>Compartirlo para que otros puedan acceder y reutilizarlo.</span></div></div>
+        </div>
+        <div class="source-box"><strong>Fuentes consultadas</strong><span><a href="https://www.oercommons.org/" target="_blank" rel="noopener">OER Commons</a><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">MIT OpenCourseWare</a><a href="https://phet.colorado.edu/" target="_blank" rel="noopener">PhET</a><a href="https://www.colombiaaprende.edu.co/" target="_blank" rel="noopener">Colombia Aprende</a><a href="https://www.unesco.org/en/open-educational-resources" target="_blank" rel="noopener">UNESCO</a></span></div>
+      </section>
+
+      <section id="impacto">
+        <div class="section-head">
+          <p class="eyebrow">06 · Potencial y realidad</p>
+          <h2>Importancia, ventajas y desafíos</h2>
+          <p>Los REDA favorecen una cultura de colaboración y construcción colectiva del conocimiento.</p>
+        </div>
+        <div class="grid two">
+          <article class="card soft"><h3>Ventajas</h3><div class="steps">
+            <div class="step"><div><strong>Acceso</strong><span>Más oportunidades para aprender.</span></div></div>
+            <div class="step"><div><strong>Adaptación</strong><span>Contenidos pertinentes a cada contexto.</span></div></div>
+            <div class="step"><div><strong>Inclusión</strong><span>Posibilidad de atender la diversidad.</span></div></div>
+            <div class="step"><div><strong>Colaboración</strong><span>Creación y mejora compartida.</span></div></div>
+            <div class="step"><div><strong>Autonomía</strong><span>Apoyo al aprendizaje independiente.</span></div></div>
+          </div></article>
+          <article class="card"><h3>Desafíos</h3><div class="steps">
+            <div class="step"><div><strong>Conectividad</strong><span>Acceso desigual a Internet.</span></div></div>
+            <div class="step"><div><strong>Brecha digital</strong><span>Diferencias en dispositivos y habilidades.</span></div></div>
+            <div class="step"><div><strong>Licencias</strong><span>Desconocimiento de permisos.</span></div></div>
+            <div class="step"><div><strong>Calidad</strong><span>Evaluación y actualización de materiales.</span></div></div>
+            <div class="step"><div><strong>Formación y tiempo</strong><span>Acompañamiento para crear y adaptar recursos.</span></div></div>
+          </div></article>
+        </div>
+        <div class="reflection"><h3>Una reflexión final</h3><p>Los REDA no solucionan por sí solos todas las dificultades educativas. Su potencial depende de cómo se integran a las prácticas pedagógicas, de las condiciones de acceso y de la capacidad de las comunidades para producir y compartir conocimiento.</p></div>
+        <div class="source-box"><strong>Fuentes consultadas</strong><span><a href="https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer" target="_blank" rel="noopener">UNESCO (2019) · Recomendación sobre REA</a><a href="https://www.unesco.org/en/open-educational-resources" target="_blank" rel="noopener">UNESCO · Open Educational Resources</a></span></div>
+      </section>
+
+      <section id="referencias">
+        <div class="section-head">
+          <p class="eyebrow">07 · Documentación</p>
+          <h2>Fuentes y referencias</h2>
+          <p>Documentos y sitios oficiales utilizados para elaborar esta presentación.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div><strong>UNESCO (2019).</strong><span>Recommendation on Open Educational Resources (OER). <a href="https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer" target="_blank" rel="noopener">Consultar documento ↗</a></span></div></div>
+          <div class="step"><div><strong>Wiley, D. (2014).</strong><span>The Access Compromise and the 5th R. <a href="https://opencontent.org/blog/archives/3221" target="_blank" rel="noopener">Consultar publicación ↗</a></span></div></div>
+          <div class="step"><div><strong>Creative Commons.</strong><span>About CC Licenses. <a href="https://creativecommons.org/share-your-work/cclicenses/" target="_blank" rel="noopener">Consultar licencias ↗</a></span></div></div>
+          <div class="step"><div><strong>PhET Interactive Simulations.</strong><span>Licensing Information. <a href="https://phet.colorado.edu/en/licensing" target="_blank" rel="noopener">Consultar condiciones ↗</a></span></div></div>
+          <div class="step"><div><strong>Microsoft.</strong><span>About MakeCode. <a href="https://www.microsoft.com/es-es/makecode/about" target="_blank" rel="noopener">Consultar plataforma ↗</a></span></div></div>
+          <div class="step"><div><strong>The Open University.</strong><span>Open Education: What does reuse mean? <a href="https://www.open.edu/openlearn/education-development/open-education/content-section-5.3/" target="_blank" rel="noopener">Consultar recurso ↗</a></span></div></div>
+        </div>
+        <div class="footer">
+          <p><strong>REDA | Recursos Educativos Digitales Abiertos</strong></p>
+          <p>Contenido educativo original: propuesto para publicarse bajo Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0), sujeto a revisión de autoría y de materiales de terceros.</p>
+          <p>El código fuente puede licenciarse por separado bajo MIT. Los logotipos, marcas, imágenes y materiales externos conservan sus propias condiciones de uso.</p>
+          <p>© <span id="year"></span> · Autoría: completar antes de publicar.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const toggle = document.getElementById('menuToggle');
+  toggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => sidebar.classList.remove('open'));
+  });
+  const sections = [...document.querySelectorAll('main section')];
+  const links = [...document.querySelectorAll('.nav-link')];
+
+  function showSection(id, updateHash = true){
+    const target = sections.find(section => section.id === id) || sections[0];
+    sections.forEach(section => section.classList.toggle('active-section', section === target));
+    links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + target.id));
+    if(updateHash) history.replaceState(null, '', '#' + target.id);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      showSection(link.getAttribute('href').slice(1));
+    });
+  });
+
+  const initialId = location.hash ? location.hash.slice(1) : 'inicio';
+  showSection(initialId, false);
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
